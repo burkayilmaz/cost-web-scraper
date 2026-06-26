@@ -1,0 +1,36 @@
+[
+  {
+    "id": "mquwaudtvtvs7",
+    "name": "Mojito",
+    "description": "Klasik küba kokteylidir",
+    "color": "#22c55e",
+    "ingredients": [
+      {
+        "type": "alcohol",
+        "category": "rom",
+        "productName": "Bacardi 1L",
+        "amountCl": 5
+      },
+      {
+        "type": "yield",
+        "yieldKey": "lime",
+        "quantity": 1,
+        "unitPrice": 8
+      },
+      {
+        "type": "other",
+        "name": "Şeker Şurubu",
+        "amount": "1.5 cl",
+        "cost": 3
+      },
+      {
+        "type": "other",
+        "name": "Nane + Soda",
+        "amount": "yaprak + 10 cl",
+        "cost": 2
+      }
+    ],
+    "createdAt": "2026-06-26T12:16:29.777Z",
+    "updatedAt": "2026-06-26T12:16:29.777Z"
+  }
+]

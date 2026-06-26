@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" id="meta-desc" content="Bar maliyet hesaplayıcı — alkol şişe fiyatları otomatik güncelleme ve yarı mamül verim hesaplaması" />
+  <title>🍸 BarCost — Alkol Fiyat &amp; Maliyet Hesaplayıcı</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div id="app">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-content">
+        <div class="logo">
+          <span class="logo-icon">🍸</span>
+          <div>
+            <h1 class="logo-title">BarCost</h1>
+            <p class="logo-sub" data-i18n="logoSub">Alkol Fiyat Takip &amp; Maliyet Hesaplayıcı</p>
+          </div>
+        </div>
+        <div class="header-actions">
+          <!-- Language toggle -->
+          <div class="lang-toggle" id="lang-toggle" role="group" aria-label="Language / Dil">
+            <button id="lang-tr" class="lang-btn active" onclick="switchLang('tr')" aria-pressed="true">🇹🇷 TR</button>
+            <button id="lang-en" class="lang-btn" onclick="switchLang('en')" aria-pressed="false">🇬🇧 EN</button>
+          </div>
+          <div id="status-badge" class="status-badge status-loading">
+            <span class="status-dot"></span>
+            <span id="status-text" data-i18n="statusConnecting">Bağlanıyor...</span>
+          </div>
+          <button id="refresh-btn" class="btn btn-primary" onclick="triggerRefresh()">
+            <span id="refresh-icon">🔄</span>
+            <span data-i18n="refreshBtn">Fiyatları Güncelle</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Last Update Bar -->
+    <div class="update-bar">
+      <div class="update-bar-content">
+        <span id="last-update-text" data-i18n="lastUpdateLoading">⏰ Son güncelleme yükleniyor...</span>
+        <span id="cache-status" class="cache-status"></span>
+        <span id="product-count" class="product-count"></span>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main">
+      <!-- Navigation Tabs -->
+      <nav class="tabs" role="tablist">
+        <button class="tab active" id="tab-prices" role="tab" aria-selected="true" onclick="switchTab('prices')" data-i18n="tabPrices">
+          💰 Alkol Fiyatları
+        </button>
+        <button class="tab" id="tab-calculator" role="tab" aria-selected="false" onclick="switchTab('calculator')" data-i18n="tabCalculator">
+          🧮 Maliyet Hesapla
+        </button>
+        <button class="tab" id="tab-yields" role="tab" aria-selected="false" onclick="switchTab('yields')" data-i18n="tabYields">
+          🍋 Meyve Verimleri
+        </button>
+        <button class="tab" id="tab-manual" role="tab" aria-selected="false" onclick="switchTab('manual')" data-i18n="tabManual">
+          ✏️ Manuel Fiyat Gir
+        </button>
+        <button class="tab tab-recipes" id="tab-recipes" role="tab" aria-selected="false" onclick="switchTab('recipes')" data-i18n="tabRecipes">
+          🍹 Kokteyl Reçeteleri
+        </button>
+      </nav>
+
+      <!-- TAB: Prices -->
+      <section id="panel-prices" class="panel active">
+        <div class="panel-header">
+          <h2 data-i18n="pricesPanelTitle">Alkol Fiyat Tablosu</h2>
+          <p class="panel-desc" data-i18n="pricesPanelDesc">En yüksek piyasa fiyatı baz alınmaktadır. Fiyatlar TL cinsinden şişe başınadır.</p>
+        </div>
+
+        <!-- Category Filter -->
+        <div class="category-filters" id="category-filters">
+          <button class="filter-btn active" onclick="filterCategory('all')" data-cat="all" data-i18n="filterAll">Tümü</button>
+          <button class="filter-btn" onclick="filterCategory('votka')" data-cat="votka" data-i18n="catVotka">🥃 Votka</button>
+          <button class="filter-btn" onclick="filterCategory('cin')" data-cat="cin" data-i18n="catCin">🍸 Cin</button>
+          <button class="filter-btn" onclick="filterCategory('viski')" data-cat="viski" data-i18n="catViski">🥃 Viski</button>
+          <button class="filter-btn" onclick="filterCategory('rom')" data-cat="rom" data-i18n="catRom">🍹 Rom</button>
+          <button class="filter-btn" onclick="filterCategory('tekila')" data-cat="tekila" data-i18n="catTekila">🌵 Tekila</button>
+          <button class="filter-btn" onclick="filterCategory('sarap')" data-cat="sarap" data-i18n="catSarap">🍷 Şarap</button>
+          <button class="filter-btn" onclick="filterCategory('bira')" data-cat="bira" data-i18n="catBira">🍺 Bira</button>
+          <button class="filter-btn" onclick="filterCategory('raki')" data-cat="raki" data-i18n="catRaki">🥃 Rakı</button>
+          <button class="filter-btn" onclick="filterCategory('likör')" data-cat="likör" data-i18n="catLikor">🍬 Likör</button>
+        </div>
+
+        <div id="prices-grid" class="prices-grid">
+          <div class="loading-spinner">
+            <div class="spinner"></div>
+            <p data-i18n="loadingPrices">Fiyatlar yükleniyor...</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB: Calculator -->
+      <section id="panel-calculator" class="panel">
+        <div class="panel-header">
+          <h2 data-i18n="calcPanelTitle">🧮 Maliyet Hesaplayıcı</h2>
+          <p class="panel-desc" data-i18n="calcPanelDesc">Kokteyl veya içki maliyetini hesaplamak için malzemeleri ekleyin.</p>
+        </div>
+
+        <div class="calculator-layout">
+          <div class="calc-form-section">
+            <div class="card">
+              <h3 data-i18n="calcAddIngredient">Malzeme Ekle</h3>
+
+              <div class="form-group">
+                <label for="calc-type" data-i18n="calcIngredientType">Malzeme Tipi</label>
+                <select id="calc-type" class="form-control" onchange="toggleCalcType()">
+                  <option value="alcohol" data-i18n="calcTypeAlcohol">🥃 Alkol</option>
+                  <option value="yield" data-i18n="calcTypeYield">🍋 Yarı Mamül (Meyve)</option>
+                </select>
+              </div>
+
+              <!-- Alcohol inputs -->
+              <div id="alcohol-inputs">
+                <div class="form-group">
+                  <label for="calc-category" data-i18n="calcCategory">Kategori</label>
+                  <select id="calc-category" class="form-control" onchange="updateProductList()">
+                    <!-- Populated by JS with translated options -->
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="calc-product" data-i18n="calcProduct">Ürün</label>
+                  <select id="calc-product" class="form-control"></select>
+                </div>
+                <div class="form-group">
+                  <label for="calc-cl" data-i18n="calcAmount">Miktar (cl)</label>
+                  <input type="number" id="calc-cl" class="form-control" value="4" min="0.5" step="0.5" placeholder="4" />
+                </div>
+              </div>
+
+              <!-- Yield inputs -->
+              <div id="yield-inputs" style="display:none">
+                <div class="form-group">
+                  <label for="calc-yield-type" data-i18n="calcFruitIngredient">Meyve/Malzeme</label>
+                  <select id="calc-yield-type" class="form-control"></select>
+                </div>
+                <div class="form-group">
+                  <label for="calc-yield-qty" data-i18n="calcQuantity">Adet</label>
+                  <input type="number" id="calc-yield-qty" class="form-control" value="1" min="0.25" step="0.25" />
+                </div>
+                <div class="form-group">
+                  <label for="calc-yield-price" data-i18n="calcUnitPrice">Birim Fiyat (₺/adet)</label>
+                  <input type="number" id="calc-yield-price" class="form-control" min="0" step="0.5" />
+                </div>
+              </div>
+
+              <button class="btn btn-success btn-block" onclick="addCalcItem()" data-i18n="calcAddBtn">
+                ➕ Malzeme Ekle
+              </button>
+            </div>
+          </div>
+
+          <div class="calc-result-section">
+            <div class="card">
+              <div class="calc-header-row">
+                <h3 data-i18n="calcListTitle">Hesaplama Listesi</h3>
+                <button class="btn btn-sm btn-danger" onclick="clearCalc()" data-i18n="calcClearBtn">🗑️ Temizle</button>
+              </div>
+
+              <div id="calc-items" class="calc-items">
+                <div class="empty-state">
+                  <span>🍸</span>
+                  <p data-i18n="calcEmptyState">Henüz malzeme eklenmedi</p>
+                </div>
+              </div>
+
+              <div class="calc-total-box" id="calc-total-box" style="display:none">
+                <div class="total-label" data-i18n="calcTotalLabel">Toplam Maliyet</div>
+                <div class="total-amount" id="calc-total-amount">₺0.00</div>
+                <div class="total-note" data-i18n="calcTotalNote">* En yüksek piyasa fiyatına göre hesaplanmıştır</div>
+              </div>
+
+              <button class="btn btn-primary btn-block" id="calc-btn" onclick="calculateCost()" style="display:none" data-i18n="calcCalcBtn">
+                ⚡ Maliyeti Hesapla
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB: Yields -->
+      <section id="panel-yields" class="panel">
+        <div class="panel-header">
+          <h2 data-i18n="yieldsPanelTitle">🍋 Meyve Verim Tablosu</h2>
+          <p class="panel-desc" data-i18n="yieldsPanelDesc">Yarı mamüller için meyve başına ortalama juice çıktısı (cl cinsinden).</p>
+        </div>
+
+        <div id="yields-grid" class="yields-grid">
+          <div class="loading-spinner">
+            <div class="spinner"></div>
+            <p data-i18n="yieldsLoading">Yükleniyor...</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB: Manual Entry -->
+      <section id="panel-manual" class="panel">
+        <div class="panel-header">
+          <h2 data-i18n="manualPanelTitle">✏️ Manuel Fiyat Girişi</h2>
+          <p class="panel-desc" data-i18n="manualPanelDesc">Otomatik scraping başarısız olursa veya özel fiyat girmek istersen buradan ekleyebilirsin.</p>
+        </div>
+
+        <div class="manual-layout">
+          <div class="card">
+            <h3 data-i18n="manualAddTitle">Yeni Fiyat Ekle / Güncelle</h3>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="manual-category" data-i18n="manualCategory">Kategori *</label>
+                <select id="manual-category" class="form-control">
+                  <!-- Populated by JS -->
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="manual-ml" data-i18n="manualVolume">Hacim (ml) *</label>
+                <select id="manual-ml" class="form-control">
+                  <option value="330">330 ml</option>
+                  <option value="500">500 ml</option>
+                  <option value="700" selected>700 ml</option>
+                  <option value="750">750 ml</option>
+                  <option value="1000">1000 ml (1L)</option>
+                  <option value="1500">1500 ml (1.5L)</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="manual-name" data-i18n="manualProductName">Ürün Adı *</label>
+              <input type="text" id="manual-name" class="form-control" />
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="manual-price" data-i18n="manualPrice">Fiyat (₺) *</label>
+                <input type="number" id="manual-price" class="form-control" min="0" step="0.01" />
+              </div>
+            </div>
+            <button class="btn btn-primary btn-block" onclick="addManualPrice()" data-i18n="manualSaveBtn">
+              💾 Kaydet
+            </button>
+            <div id="manual-success" class="alert alert-success" style="display:none"></div>
+            <div id="manual-error" class="alert alert-error" style="display:none"></div>
+          </div>
+
+          <div class="card">
+            <h3 id="tips-title" data-i18n="manualTipsTitle">💡 İpuçları</h3>
+            <ul class="tips-list" id="tips-list">
+              <!-- Populated by JS on lang change -->
+            </ul>
+            <div class="cost-per-cl-calc">
+              <h4 data-i18n="manualQuickCalcTitle">Hızlı cl Maliyet Hesabı</h4>
+              <div class="quick-calc-row">
+                <input type="number" id="qc-price" class="form-control" oninput="quickCalc()" />
+                <span>÷</span>
+                <input type="number" id="qc-ml" class="form-control" value="700" oninput="quickCalc()" />
+                <span>ml ×10 =</span>
+                <strong id="qc-result">—</strong>
+                <span data-i18n="perCl">₺/cl</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB: Recipes -->
+      <section id="panel-recipes" class="panel">
+        <div class="panel-header recipes-panel-header">
+          <div>
+            <h2 data-i18n="recipesPanelTitle">🍹 Kokteyl Reçeteleri</h2>
+            <p class="panel-desc" data-i18n="recipesPanelDesc">Kendi kokteylinizi oluşturun.</p>
+          </div>
+        </div>
+
+        <div class="recipes-layout">
+          <!-- Left: Recipe List -->
+          <div class="recipes-list-col">
+            <div id="recipes-list" class="recipes-list">
+              <div class="loading-spinner">
+                <div class="spinner"></div>
+                <p data-i18n="yieldsLoading">Yükleniyor...</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Recipe Editor -->
+          <div class="recipes-editor-col">
+            <div class="card recipe-editor-card" id="recipe-editor">
+              <div class="recipe-editor-header">
+                <h3 id="editor-title" data-i18n="recipeEditorNewTitle">Yeni Reçete Oluştur</h3>
+                <button class="btn btn-sm btn-ghost" id="editor-cancel-btn" onclick="cancelRecipeEdit()" style="display:none" data-i18n="recipeCancelBtn">İptal</button>
+              </div>
+
+              <!-- Recipe meta -->
+              <div class="form-group">
+                <label for="recipe-name" data-i18n="recipeNameLabel">Kokteyl Adı *</label>
+                <input type="text" id="recipe-name" class="form-control" />
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="recipe-desc" data-i18n="recipeDescLabel">Açıklama</label>
+                  <input type="text" id="recipe-desc" class="form-control" />
+                </div>
+                <div class="form-group recipe-color-group">
+                  <label for="recipe-color" data-i18n="recipeColorLabel">Kart Rengi</label>
+                  <div class="color-picker-row">
+                    <input type="color" id="recipe-color" class="color-input" value="#f5c842" />
+                    <div class="color-presets" id="color-presets"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Ingredient adder -->
+              <div class="recipe-ing-section">
+                <h4 data-i18n="recipeIngTitle">Malzemeler</h4>
+
+                <div class="form-group">
+                  <label for="rec-ing-type" data-i18n="recipeIngTypeLabel">Malzeme Tipi</label>
+                  <select id="rec-ing-type" class="form-control" onchange="toggleRecipeIngType()">
+                    <option value="alcohol" data-i18n="recipeIngTypeAlcohol">🥃 Alkol</option>
+                    <option value="yield" data-i18n="recipeIngTypeYield">🍋 Meyve/Yarı Mamül</option>
+                    <option value="other" data-i18n="recipeIngTypeOther">🧂 Diğer</option>
+                  </select>
+                </div>
+
+                <!-- Alcohol sub-form -->
+                <div id="rec-alcohol-inputs">
+                  <div class="form-row">
+                    <div class="form-group">
+                      <label for="rec-category" data-i18n="recipeIngCatLabel">Kategori</label>
+                      <select id="rec-category" class="form-control" onchange="updateRecipeProductList()"></select>
+                    </div>
+                    <div class="form-group">
+                      <label for="rec-amount-cl" data-i18n="recipeIngAmountLabel">Miktar (cl)</label>
+                      <input type="number" id="rec-amount-cl" class="form-control" value="4" min="0.5" step="0.5" />
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <label for="rec-product" data-i18n="recipeIngProductLabel">Ürün</label>
+                    <select id="rec-product" class="form-control"></select>
+                  </div>
+                </div>
+
+                <!-- Yield sub-form -->
+                <div id="rec-yield-inputs" style="display:none">
+                  <div class="form-row">
+                    <div class="form-group">
+                      <label for="rec-yield-type" data-i18n="recipeIngFruitLabel">Meyve/Malzeme</label>
+                      <select id="rec-yield-type" class="form-control"></select>
+                    </div>
+                    <div class="form-group">
+                      <label for="rec-yield-qty" data-i18n="recipeIngQtyLabel">Adet</label>
+                      <input type="number" id="rec-yield-qty" class="form-control" value="1" min="0.25" step="0.25" />
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <label for="rec-yield-price" data-i18n="recipeIngUnitPriceLabel">Birim Fiyat (₺/adet)</label>
+                    <input type="number" id="rec-yield-price" class="form-control" placeholder="8.50" min="0" step="0.5" />
+                  </div>
+                </div>
+
+                <!-- Other sub-form -->
+                <div id="rec-other-inputs" style="display:none">
+                  <div class="form-row">
+                    <div class="form-group">
+                      <label for="rec-other-name" data-i18n="recipeIngOtherNameLabel">Ad</label>
+                      <input type="text" id="rec-other-name" class="form-control" />
+                    </div>
+                    <div class="form-group">
+                      <label for="rec-other-amount" data-i18n="recipeIngOtherAmountLabel">Miktar</label>
+                      <input type="text" id="rec-other-amount" class="form-control" />
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <label for="rec-other-cost" data-i18n="recipeIngOtherCostLabel">Maliyet (₺)</label>
+                    <input type="number" id="rec-other-cost" class="form-control" placeholder="5.00" min="0" step="0.5" />
+                  </div>
+                </div>
+
+                <button class="btn btn-ghost btn-block" onclick="addRecipeIngredient()" data-i18n="recipeIngAddBtn">
+                  ➕ Malzeme Ekle
+                </button>
+              </div>
+
+              <!-- Ingredient list -->
+              <div id="rec-ing-list" class="rec-ing-list">
+                <div class="empty-state mini">
+                  <p data-i18n="recipeIngListEmpty">Henüz malzeme eklenmedi</p>
+                </div>
+              </div>
+
+              <!-- Live cost preview -->
+              <div id="rec-live-cost" class="rec-live-cost" style="display:none">
+                <span data-i18n="recipeLiveLabel">Anlık Maliyet</span>
+                <strong id="rec-live-amount">₺0.00</strong>
+              </div>
+
+              <!-- Save button -->
+              <div class="recipe-editor-actions">
+                <button class="btn btn-primary btn-block" id="recipe-save-btn" onclick="saveRecipe()" data-i18n="recipeSaveBtn">
+                  💾 Reçeteyi Kaydet
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Toast notifications -->
+    <div id="toast-container" class="toast-container" aria-live="polite"></div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,485 @@
+{
+  "prices": {
+    "votka": [
+      {
+        "name": "Grey Goose 700ml",
+        "price": 3200,
+        "category": "votka",
+        "source": "default",
+        "ml": 700,
+        "isDefault": true
+      },
+      {
+        "name": "Belvedere 700ml",
+        "price": 2800,
+        "category": "votka",
+        "source": "default",
+        "ml": 700,
+        "isDefault": true
+      },
+      {
+        "name": "Absolut Vodka 1L",
+        "price": 1850,
+        "category": "votka",
+        "source": "default",
+        "ml": 1000,
+        "isDefault": true
+      },
+      {
+        "name": "Finlandia 1L",
+        "price": 1450,
+        "category": "votka",
+        "source": "default",
+        "ml": 1000,
+        "isDefault": true
+      },
+      {
+        "name": "Smirnoff 1L",
+        "price": 1200,
+        "category": "votka",
+        "source": "default",
+        "ml": 1000,
+        "isDefault": true
+      }
+    ],
+    "cin": [
+      {
+        "name": "Hendricks 700ml",
+        "price": 2950,
+        "category": "cin",
+        "source": "default",
+        "ml": 700,
+        "isDefault": true
+      },
+      {
+        "name": "Bombay Sapphire 1L",
+        "price": 2200,
+        "category": "cin",
+        "source": "default",
+        "ml": 1000,
+        "isDefault": true
+      },
+      {
+        "name": "Tanqueray 1L",
+        "price": 2100,
+        "category": "cin",
+        "source": "default",
+        "ml": 1000,
+        "isDefault": true
+      },
+      {
+        "name": "Beefeater 1L",
+        "price": 1600,
+        "category": "cin",
+        "source": "default",
+        "ml": 1000,
+        "isDefault": true
+      },
+      {
+        "name": "Gordon's 1L",
+        "price": 1400,
+        "category": "cin",
+        "source": "default",
+        "ml": 1000,
+        "isDefault": true
+      }
+    ],
+    "viski": [
+      {
+        "name": "Glenfiddich 12Y 700ml",
+        "price": 4500,
+        "category": "viski",
+        "source": "default",
+        "ml": 700,
+        "isDefault": true
+      },
+      {
+        "name": "Chivas Regal 12Y 700ml",
+        "price": 3400,
+        "category": "viski",
+        "source": "default",
+        "ml": 700,
+        "isDefault": true
+      },
+      {
+        "name": "Johnnie Walker Black 1L",
+        "price": 2800,
+        "category": "viski",
+        "source": "default",
+        "ml": 1000,
+        "isDefault": true
+      },
+      {
+        "name": "Jack Daniel's 1L",
+        "price": 2600,
+        "category": "viski",
+        "source": "default",
+        "ml": 1000,
+        "isDefault": true
+      },
+      {
+        "name": "Ballantine's 1L",
+        "price": 2200,
+        "category": "viski",
+        "source": "default",
+        "ml": 1000,
+        "isDefault": true
+      },
+      {
+        "name": "Jameson 700ml",
+        "price": 2100,
+        "category": "viski",
+        "source": "default",
+        "ml": 700,
+        "isDefault": true
+      }
+    ],
+    "rom": [
+      {
+        "name": "Diplomatico 700ml",
+        "price": 3200,
+        "category": "rom",
+        "source": "default",
+        "ml": 700,
+        "isDefault": true
+      },
+      {
+        "name": "Havana Club 7Y 700ml",
+        "price": 2400,
+        "category": "rom",
+        "source": "default",
+        "ml": 700,
+        "isDefault": true
+      },
+      {
+        "name": "Captain Morgan 1L",
+        "price": 1800,
+        "category": "rom",
+        "source": "default",
+        "ml": 1000,
+        "isDefault": true
+      },
+      {
+        "name": "Bacardi 1L",
+        "price": 1650,
+        "category": "rom",
+        "source": "default",
+        "ml": 1000,
+        "isDefault": true
+      }
+    ],
+    "tekila": [
+      {
+        "name": "Don Julio Blanco 700ml",
+        "price": 6200,
+        "category": "tekila",
+        "source": "default",
+        "ml": 700,
+        "isDefault": true
+      },
+      {
+        "name": "Patron Silver 700ml",
+        "price": 5500,
+        "category": "tekila",
+        "source": "default",
+        "ml": 700,
+        "isDefault": true
+      },
+      {
+        "name": "Jose Cuervo Gold 1L",
+        "price": 2200,
+        "category": "tekila",
+        "source": "default",
+        "ml": 1000,
+        "isDefault": true
+      },
+      {
+        "name": "Sierra Silver 700ml",
+        "price": 1700,
+        "category": "tekila",
+        "source": "default",
+        "ml": 700,
+        "isDefault": true
+      }
+    ],
+    "sarap": [
+      {
+        "name": "Doruk Kalecik Karası 750ml",
+        "price": 750,
+        "category": "sarap",
+        "source": "default",
+        "ml": 750,
+        "isDefault": true
+      },
+      {
+        "name": "Kavaklidere Yakut 750ml",
+        "price": 650,
+        "category": "sarap",
+        "source": "default",
+        "ml": 750,
+        "isDefault": true
+      },
+      {
+        "name": "Kavaklıdere Çankaya 750ml",
+        "price": 580,
+        "category": "sarap",
+        "source": "default",
+        "ml": 750,
+        "isDefault": true
+      },
+      {
+        "name": "Pamukkale Anfora Narince 750ml",
+        "price": 450,
+        "category": "sarap",
+        "source": "default",
+        "ml": 750,
+        "isDefault": true
+      }
+    ],
+    "bira": [
+      {
+        "name": "Corona Extra 35.5cl",
+        "price": 110,
+        "category": "bira",
+        "source": "default",
+        "ml": 355,
+        "isDefault": true
+      },
+      {
+        "name": "Carlsberg 50cl",
+        "price": 100,
+        "category": "bira",
+        "source": "default",
+        "ml": 500,
+        "isDefault": true
+      },
+      {
+        "name": "Efes Pilsen 50cl",
+        "price": 95,
+        "category": "bira",
+        "source": "default",
+        "ml": 500,
+        "isDefault": true
+      },
+      {
+        "name": "Tuborg 50cl",
+        "price": 90,
+        "category": "bira",
+        "source": "default",
+        "ml": 500,
+        "isDefault": true
+      },
+      {
+        "name": "Heineken 33cl",
+        "price": 85,
+        "category": "bira",
+        "source": "default",
+        "ml": 330,
+        "isDefault": true
+      }
+    ],
+    "raki": [
+      {
+        "name": "Efe Rakı 70cl",
+        "price": 900,
+        "category": "raki",
+        "source": "default",
+        "ml": 700,
+        "isDefault": true
+      },
+      {
+        "name": "Tekirdağ Altın 70cl",
+        "price": 850,
+        "category": "raki",
+        "source": "default",
+        "ml": 700,
+        "isDefault": true
+      },
+      {
+        "name": "Yeni Rakı 70cl",
+        "price": 750,
+        "category": "raki",
+        "source": "default",
+        "ml": 700,
+        "isDefault": true
+      },
+      {
+        "name": "Burgaz Rakı 70cl",
+        "price": 700,
+        "category": "raki",
+        "source": "default",
+        "ml": 700,
+        "isDefault": true
+      }
+    ],
+    "likör": [
+      {
+        "name": "Amaretto Disaronno 700ml",
+        "price": 2400,
+        "category": "likör",
+        "source": "default",
+        "ml": 700,
+        "isDefault": true
+      },
+      {
+        "name": "Baileys 1L",
+        "price": 2100,
+        "category": "likör",
+        "source": "default",
+        "ml": 1000,
+        "isDefault": true
+      },
+      {
+        "name": "Cointreau 700ml",
+        "price": 1900,
+        "category": "likör",
+        "source": "default",
+        "ml": 700,
+        "isDefault": true
+      },
+      {
+        "name": "Kahlua 700ml",
+        "price": 1800,
+        "category": "likör",
+        "source": "default",
+        "ml": 700,
+        "isDefault": true
+      },
+      {
+        "name": "Campari",
+        "price": 700,
+        "category": "likör",
+        "ml": 700,
+        "source": "manuel",
+        "isDefault": false,
+        "updatedAt": "2026-06-26T12:34:10.259Z"
+      },
+      {
+        "name": "Tatli Vermut",
+        "price": 600,
+        "category": "likör",
+        "ml": 750,
+        "source": "manuel",
+        "isDefault": false,
+        "updatedAt": "2026-06-26T12:36:39.707Z"
+      }
+    ]
+  },
+  "yields": {
+    "limon": {
+      "name": "Limon",
+      "emoji": "🍋",
+      "minCl": 2.5,
+      "maxCl": 4.5,
+      "avgCl": 3.5,
+      "notes": "Oda sıcaklığında, hafifçe yuvarlanıp sıkıldığında",
+      "unit": "adet"
+    },
+    "lime": {
+      "name": "Misket Limonu (Lime)",
+      "emoji": "🟢",
+      "minCl": 2,
+      "maxCl": 3.5,
+      "avgCl": 2.5,
+      "notes": "Küçük boy lime için",
+      "unit": "adet"
+    },
+    "portakal": {
+      "name": "Portakal",
+      "emoji": "🍊",
+      "minCl": 8,
+      "maxCl": 12,
+      "avgCl": 10,
+      "notes": "Orta boy portakal, turunçgil sıkacağı ile",
+      "unit": "adet"
+    },
+    "greyfurt": {
+      "name": "Greyfurt",
+      "emoji": "🍊",
+      "minCl": 10,
+      "maxCl": 14,
+      "avgCl": 12,
+      "notes": "Büyük boy greyfurt",
+      "unit": "adet"
+    },
+    "nar": {
+      "name": "Nar",
+      "emoji": "🔴",
+      "minCl": 5,
+      "maxCl": 8,
+      "avgCl": 6.5,
+      "notes": "Orta boy nar, sıkacak ile",
+      "unit": "adet"
+    },
+    "ananas_dilim": {
+      "name": "Ananas (dilim)",
+      "emoji": "🍍",
+      "minCl": 3,
+      "maxCl": 5,
+      "avgCl": 4,
+      "notes": "Bir dilim ananas (1/8 meyve)",
+      "unit": "dilim"
+    },
+    "elma": {
+      "name": "Elma",
+      "emoji": "🍎",
+      "minCl": 6,
+      "maxCl": 9,
+      "avgCl": 7.5,
+      "notes": "Orta boy elma, juicer ile",
+      "unit": "adet"
+    },
+    "armut": {
+      "name": "Armut",
+      "emoji": "🍐",
+      "minCl": 7,
+      "maxCl": 10,
+      "avgCl": 8.5,
+      "notes": "Orta boy armut",
+      "unit": "adet"
+    },
+    "cilek": {
+      "name": "Çilek",
+      "emoji": "🍓",
+      "minCl": 0.5,
+      "maxCl": 1,
+      "avgCl": 0.7,
+      "notes": "Tek çilek, muddling ile",
+      "unit": "adet"
+    },
+    "ahududu": {
+      "name": "Ahududu",
+      "emoji": "🫐",
+      "minCl": 0.3,
+      "maxCl": 0.6,
+      "avgCl": 0.4,
+      "notes": "Tek ahududu, muddling ile",
+      "unit": "adet"
+    },
+    "karpuz": {
+      "name": "Karpuz (dilim)",
+      "emoji": "🍉",
+      "minCl": 8,
+      "maxCl": 12,
+      "avgCl": 10,
+      "notes": "İnce bir dilim karpuz",
+      "unit": "dilim"
+    },
+    "zencefil": {
+      "name": "Zencefil (parça)",
+      "emoji": "🌱",
+      "minCl": 0.5,
+      "maxCl": 1.5,
+      "avgCl": 1,
+      "notes": "2-3 cm'lik parça, rendelenip sıkılırsa",
+      "unit": "parça"
+    }
+  },
+  "metadata": {
+    "lastUpdated": "2026-06-26T12:36:39.707Z",
+    "scrapedCount": 0,
+    "duration": 84346,
+    "sources": [],
+    "status": "default"
+  }
+}
